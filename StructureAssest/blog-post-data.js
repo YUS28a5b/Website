@@ -2,6 +2,13 @@
 
 const blogPosts = [
     {
+        date: "DECEMBER 1st, 2026",
+        tag: "Audiology",
+        title: "Your Tinnitus Has a Score: The THI and the 2026 Guideline",
+        excerpt: "One of the many reasons I started this blog is to address questions that come up a lot during appointments. Just today, more than half of my appointments were about this topic: tinnitus management, and whether it can be cured.",
+        link: "../Blog_AuD/Audiology/20261201_your_tinnitus_has_a_score_the_thi_and_the_2026_guideline.html"
+    },
+    {
         date: "NOVEMBER 22nd, 2026",
         tag: "Audiology",
         title: "The Quietest Sound Your Ear Can Hear",
