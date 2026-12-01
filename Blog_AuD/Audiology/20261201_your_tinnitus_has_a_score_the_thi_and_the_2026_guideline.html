@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Tinnitus Has a Score: The THI and the 2026 Guideline - Dr. Cho</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ============================================================
+       Post Page CSS — (컴포넌트 외 본문 전용 스타일)
+    ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nanum Myeongjo', serif !important;
+    }
+
+    body {
+      background-color: #F7F6F2;
+      color: #1A1A18;
+      line-height: 1.75; 
+      overflow-x: hidden;
+      padding-bottom: 3rem;
+    }
+
+    /* ── Animations ── */
+    .reveal {
+      opacity: 0;
+      animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    
+    .reveal-1 { animation-delay: 0.30s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Post Layout & Typography ── */
+    .post-article {
+      max-width: 760px;
+      margin: 0 auto 6rem;
+      padding: 3rem 2.5rem;
+      border: 1px solid #D8D6D0;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.62);
+      box-shadow: 0 12px 34px rgba(26, 26, 24, 0.05);
+      position: relative;
+      z-index: 10;
+      text-align: left; 
+    }
+
+    .post-header {
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #D8D6D0;
+    }
+
+    .post-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      color: #8A8880;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem; 
+    }
+
+    .post-category {
+      color: #1A1A18;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .post-category::before {
+      content: '•';
+      margin-right: 0.6rem;
+      color: #D8D6D0;
+      font-weight: normal;
+    }
+
+    .post-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1A1A18;
+      margin: 2rem 0 1rem; 
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .post-intro {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #8A8880;
+      margin: 0; 
+    }
+
+    .post-content {
+      font-size: 1.05rem;
+      line-height: 1.75; 
+      color: #222;
+    }
+
+    .post-content p {
+      margin: 0 0 1.5rem;
+      text-align: justify;
+    }
+
+    .post-content h3 {
+      font-size: 1.3rem;
+      margin: 2.5rem 0 1rem;
+      color: #1A1A18;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Lists ── */
+    .post-content ul, .post-content ol {
+      margin: 0 0 1.5rem 1.25rem;
+      text-align: left;
+    }
+
+    .post-content li {
+      margin-bottom: 0.4rem;
+      text-align: left;
+    }
+
+    /* ── Details (THI questions dropdown) ── */
+    .post-content details {
+      margin: 0 0 1.5rem;
+      border: 1px solid #D8D6D0;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 1rem 1.25rem;
+    }
+
+    .post-content summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #1A1A18;
+    }
+
+    .post-content details p {
+      margin: 1rem 0 0;
+      text-align: left;
+    }
+
+    .post-content details ol {
+      margin: 1rem 0 0 1.25rem;
+    }
+
+    .post-content details ol li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ── Figures ── */
+    .post-content figure {
+      margin: 0 0 1.5rem;
+    }
+
+    .post-content figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #D8D6D0;
+      border-radius: 4px;
+    }
+
+    .post-content figcaption {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #8A8880;
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+
+    /* ── Sources ── */
+    .post-sources {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #D8D6D0;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #8A8880;
+    }
+
+    .post-sources h3 {
+      font-size: 1.1rem;
+      margin: 0 0 1rem;
+      color: #1A1A18;
+      font-weight: 800;
+    }
+
+    .post-sources p {
+      margin: 0 0 0.9rem;
+      text-align: left;
+    }
+
+    /* ── Post Footer Navigation ── */
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #D8D6D0;
+    }
+
+    .back-link, .next-link {
+      color: #1A1A18;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: opacity 0.3s ease;
+    }
+
+    .back-link:hover, .next-link:hover {
+      opacity: 0.6;
+    }
+
+    @media (max-width: 640px) {
+      .post-article { padding: 2rem 1.25rem; }
+      .post-title { font-size: 1.7rem; }
+      .post-content, .post-intro { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <script>
+      window.bannerConfig = {
+          title: "Journal & Insights",
+          subtitle: "Thoughts on audiology, sound engineering, and a life in between.",
+          mark: '<svg width="26" height="26" viewBox="0 0 48 48"><circle cx="10" cy="24" r="2.6" fill="#1a1a1a"/><path d="M19,15 A13,13 0 0,1 19,33" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><path d="M27,9 A21,21 0 0,1 27,39" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      };
+  </script>
+  <div id="banner-placeholder"></div>
+
+  <article class="post-article reveal reveal-1">
+    
+    <header class="post-header">
+      <div class="post-meta">
+        <span>December 1st, 2026</span>
+        <span class="post-category">Audiology</span>
+      </div>
+      <h1 class="post-title">Your Tinnitus Has a Score: The THI and the 2026 Guideline</h1>
+      <p class="post-intro"><em>How clinicians measure tinnitus — and what the official guideline actually recommends</em></p>
+    </header>
+
+    <div class="post-content">
+      <h3>The question I hear again and again</h3>
+
+      <p>One of the many reasons I started this blog is to address questions that come up a lot during appointments. Just today, more than half of my appointments were about this topic: tinnitus management, and whether it can be cured. The same question came up again and again, in different words each time. “I saw it on the internet that it is permanent condition, is it true?” “Does it go away?” “I feel like it has been forever there.”</p>
+
+      <p>One of them had worked in a warehouse for a decade or two. He came in because he was not hearing well, and as we talked, the tinnitus came up. His hearing test showed some high-frequency hearing loss. He told me the sound had always been in the back of his head — easy enough to ignore, until recently, when it got a little louder. It did not bother him much. “If I think about the sound, I hear it,” he said.</p>
+
+      <p>This is a very typical case. There are many treatments and management strategies floating around on the internet — so how do we know whether any of them actually work? Is there an objective way to measure how severe the tinnitus is, or where it comes from? Let’s find out.</p>
+
+      <h3>How we know if something works</h3>
+
+      <p>Clinicians use questionnaires, not sound meters. The most common one is the Tinnitus Handicap Inventory (THI) — 25 questions about how much the tinnitus interferes with daily life, scored from 0 to 100. Lower means less distress. It measures the distress, not the loudness. A change of about 7 points is considered meaningful — the smallest change patients can actually feel. So when this post says something “works,” it means the THI score went down.</p>
+
+      <details>
+        <summary>See all 25 questions on the THI</summary>
+        <p>Each question is answered “Yes” (4 points), “Sometimes” (2 points), or “No” (0 points).</p>
+        <ol>
+          <li>Because of your tinnitus it is difficult to concentrate?</li>
+          <li>Does the loudness of your tinnitus make it difficult for you to hear people?</li>
+          <li>Does your tinnitus make you angry?</li>
+          <li>Does your tinnitus make you confused?</li>
+          <li>Because of your tinnitus do you feel desperate?</li>
+          <li>Do you complain a great deal about your tinnitus?</li>
+          <li>Because of your tinnitus do you have trouble falling to sleep at night?</li>
+          <li>Do you feel as though you cannot escape from your tinnitus?</li>
+          <li>Does your tinnitus interfere with your ability to enjoy social activities (such as going out to dinner, to the movies)?</li>
+          <li>Because of your tinnitus do you feel frustrated?</li>
+          <li>Because of your tinnitus do you feel that you have a terrible disease?</li>
+          <li>Does your tinnitus make it difficult for you to enjoy life?</li>
+          <li>Does your tinnitus interfere with your job or household duties?</li>
+          <li>Because of your tinnitus do you find that you are often irritable?</li>
+          <li>Because of your tinnitus is it difficult for you to read?</li>
+          <li>Does your tinnitus make you upset?</li>
+          <li>Do you feel that your tinnitus problem has placed stress on your relationships with members of your family and friends?</li>
+          <li>Do you find it difficult to focus your attention away from your tinnitus and on other things?</li>
+          <li>Do you feel that you have no control over your tinnitus?</li>
+          <li>Because of your tinnitus do you feel tired?</li>
+          <li>Because of your tinnitus do you feel depressed?</li>
+          <li>Does your tinnitus make you feel anxious?</li>
+          <li>Do you feel that you can no longer cope with your tinnitus?</li>
+          <li>Does your tinnitus get worse when you are under stress?</li>
+          <li>Does your tinnitus make you feel insecure?</li>
+        </ol>
+      </details>
+
+      <p>That is what he was describing: the sound sitting in the back of his head, out of the way. The THI measures that — not how loud the sound is, but how much it gets in the way.</p>
+
+      <p>Ok, now we know how tinnitus has been measured. But is there an actual guideline that all clinicians follow, just like other medical conditions? Well, here is the official guideline that tackles tinnitus specifically.</p>
+
+      <h3>The guideline</h3>
+
+      <p>There are a lot of opinions and information about tinnitus on the internet, and their credibility is often questionable. Yet, there is a light. That guideline comes from the American Academy of Otolaryngology–Head and Neck Surgery Foundation (AAO-HNSF), updated in October 2026.</p>
+
+      <p>The guideline suggests:</p>
+
+      <ul>
+        <li>A full hearing evaluation for everyone with tinnitus.</li>
+        <li>Education and counseling about tinnitus.</li>
+        <li>Cognitive behavioral therapy — the treatment with the strongest evidence.</li>
+        <li>Hearing aids when hearing loss is present.</li>
+        <li>Sound enrichment as an option, not a recommendation.</li>
+        <li>Against drugs, dietary supplements, and rTMS for tinnitus.</li>
+        <li>Referral for cochlear implant evaluation when appropriate.</li>
+      </ul>
+
+      <p>You can view the full guideline from <a href="https://pubmed.ncbi.nlm.nih.gov/42861423/">here</a>.</p>
+
+      <p>Most of the research says the same thing as the guideline. That matters, because it means this is not one organization’s opinion — it is where the evidence points.</p>
+
+      <p>One thing to check: some tinnitus has a treatable cause — earwax, a medication, a vascular problem. Treat the cause, and the sound can go away. That is why every person with tinnitus should get a full hearing evaluation first, before anything else.</p>
+
+      <h3>The takeaway</h3>
+
+      <p>There is an official guideline. And although the questionnaire is subjective, it is a consistent test — the same one researchers use to study whether treatments work. With tests and guidelines like these, we know how to proceed.</p>
+
+      <p>According to patient reports, tinnitus sometimes disappears. Research shows the same — in population studies, about 1 in 5 people found their tinnitus gone after four or five years, even without treatment. So there is no need to despair.</p>
+
+      <p>The CBT and other management methods the guideline talks about — we will cover them next time. But remember this: the most important part of tinnitus management is counseling, and understanding tinnitus. In related posts, I will do my best to explain it in a way that is easy and clear to understand. If you have any questions, or need a second opinion, please contact me anytime.</p>
+
+      <p>Hope this helped! Thanks for reading!</p>
+    </div>
+
+    <div class="post-sources">
+      <h3>Sources</h3>
+      <p>Adams et al. Clinical Practice Guideline: Tinnitus. Otolaryngol Head Neck Surg. 2026;175(Suppl 1):S1–S62. DOI: 10.1002/ohn.70417</p>
+      <p>National Institute for Health and Care Excellence. Tinnitus: assessment and management (NG155). 2020.</p>
+      <p>Newman CW, Jacobson GP, Spitzer JB. Development of the Tinnitus Handicap Inventory. Arch Otolaryngol Head Neck Surg. 1996;122(2):143–148.</p>
+      <p>Fuller et al. Cognitive behavioural therapy for tinnitus. Cochrane Database Syst Rev. 2020;(1):CD012614. (THI 0–100 scale; MCID of 7 points.)</p>
+      <p>Gopinath B et al. Incidence, persistence, and progression of tinnitus symptoms in older adults: the Blue Mountains Hearing Study. Ear Hear. 2010;31(3):407–412. DOI: 10.1097/AUD.0b013e3181cdb2a2. (18.4% resolved over 5 years.)</p>
+      <p>Dawes P et al. Natural history of tinnitus in adults: a cross-sectional and longitudinal analysis. BMJ Open. 2020;10:e041290. (18.3% reported no tinnitus at 4-year follow-up.)</p>
+    </div>
+
+    <footer class="post-footer">
+      <a href="../../htmls/blog.html" class="back-link">← Back to Blog List</a>
+      <a href="20261122_the_quietest_sound_your_ear_can_hear.html" class="next-link">Next Article →</a>
+    </footer>
+  </article>
+
+  <div id="site-footer-placeholder"></div>
+  <div id="footer-placeholder"></div>
+
+  <script>
+      /* 💡 StructureAssest 폴더를 찾기 위해 루트 방향으로 3번 나갑니다. */
+      window.componentPath = "../../../StructureAssest/"; 
+  </script>
+  <script src="../../../StructureAssest/includes.js"></script>
+
+</body>
+</html>
