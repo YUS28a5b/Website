@@ -2,6 +2,13 @@
 
 const blogPosts = [
     {
+        date: "DECEMBER 7th, 2026",
+        tag: "Audiology",
+        title: "It Was the Room, Too",
+        excerpt: "\"I don't have trouble in one-on-one conversation, but as soon as more people come in, forget about hearing.\" Patients notice this kind of difficulty in public places like restaurants, bars, and cafes.",
+        link: "../Blog_AuD/Audiology/20261207_it_was_the_room_too.html"
+    },
+    {
         date: "DECEMBER 1st, 2026",
         tag: "Audiology",
         title: "Your Tinnitus Has a Score: The THI and the 2026 Guideline",
