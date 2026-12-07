@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It Was the Room, Too - Dr. Cho</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ============================================================
+       Post Page CSS — (컴포넌트 외 본문 전용 스타일)
+    ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nanum Myeongjo', serif !important;
+    }
+
+    body {
+      background-color: #F7F6F2;
+      color: #1A1A18;
+      line-height: 1.75; 
+      overflow-x: hidden;
+      padding-bottom: 3rem;
+    }
+
+    /* ── Animations ── */
+    .reveal {
+      opacity: 0;
+      animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    
+    .reveal-1 { animation-delay: 0.30s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Post Layout & Typography ── */
+    .post-article {
+      max-width: 760px;
+      margin: 0 auto 6rem;
+      padding: 3rem 2.5rem;
+      border: 1px solid #D8D6D0;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.62);
+      box-shadow: 0 12px 34px rgba(26, 26, 24, 0.05);
+      position: relative;
+      z-index: 10;
+      text-align: left; 
+    }
+
+    .post-header {
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #D8D6D0;
+    }
+
+    .post-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      color: #8A8880;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem; 
+    }
+
+    .post-category {
+      color: #1A1A18;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .post-category::before {
+      content: '•';
+      margin-right: 0.6rem;
+      color: #D8D6D0;
+      font-weight: normal;
+    }
+
+    .post-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1A1A18;
+      margin: 2rem 0 1rem; 
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .post-intro {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #8A8880;
+      margin: 0; 
+    }
+
+    .post-content {
+      font-size: 1.05rem;
+      line-height: 1.75; 
+      color: #222;
+    }
+
+    .post-content p {
+      margin: 0 0 1.5rem;
+      text-align: justify;
+    }
+
+    .post-content h3 {
+      font-size: 1.3rem;
+      margin: 2.5rem 0 1rem;
+      color: #1A1A18;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Lists ── */
+    .post-content ul, .post-content ol {
+      margin: 0 0 1.5rem 1.25rem;
+      text-align: left;
+    }
+
+    .post-content li {
+      margin-bottom: 0.4rem;
+      text-align: left;
+    }
+
+    /* ── Details (THI questions dropdown) ── */
+    .post-content details {
+      margin: 0 0 1.5rem;
+      border: 1px solid #D8D6D0;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 1rem 1.25rem;
+    }
+
+    .post-content summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #1A1A18;
+    }
+
+    .post-content details p {
+      margin: 1rem 0 0;
+      text-align: left;
+    }
+
+    .post-content details ol {
+      margin: 1rem 0 0 1.25rem;
+    }
+
+    .post-content details ol li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ── Figures ── */
+    .post-content figure {
+      margin: 0 0 1.5rem;
+    }
+
+    .post-content figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #D8D6D0;
+      border-radius: 4px;
+    }
+
+    .post-content figcaption {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #8A8880;
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+
+    /* ── Sources ── */
+    .post-sources {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #D8D6D0;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #8A8880;
+    }
+
+    .post-sources h3 {
+      font-size: 1.1rem;
+      margin: 0 0 1rem;
+      color: #1A1A18;
+      font-weight: 800;
+    }
+
+    .post-sources p {
+      margin: 0 0 0.9rem;
+      text-align: left;
+    }
+
+    /* ── Post Footer Navigation ── */
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #D8D6D0;
+    }
+
+    .back-link, .next-link {
+      color: #1A1A18;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: opacity 0.3s ease;
+    }
+
+    .back-link:hover, .next-link:hover {
+      opacity: 0.6;
+    }
+
+    @media (max-width: 640px) {
+      .post-article { padding: 2rem 1.25rem; }
+      .post-title { font-size: 1.7rem; }
+      .post-content, .post-intro { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <script>
+      window.bannerConfig = {
+          title: "Journal & Insights",
+          subtitle: "Thoughts on audiology, sound engineering, and a life in between.",
+          mark: '<svg width="26" height="26" viewBox="0 0 48 48"><circle cx="10" cy="24" r="2.6" fill="#1a1a1a"/><path d="M19,15 A13,13 0 0,1 19,33" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><path d="M27,9 A21,21 0 0,1 27,39" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      };
+  </script>
+  <div id="banner-placeholder"></div>
+
+  <article class="post-article reveal reveal-1">
+    
+    <header class="post-header">
+      <div class="post-meta">
+        <span>December 7th, 2026</span>
+        <span class="post-category">Audiology</span>
+      </div>
+      <h1 class="post-title">It Was the Room, Too</h1>
+      <p class="post-intro"><em>Why the places we meet got louder — and what it does to conversation</em></p>
+    </header>
+
+    <div class="post-content">
+      <figure>
+        <img src="header-B-sevcovic.jpg" alt="An industrial-style cafe with bare wooden tables, hard chairs, and glass">
+        <figcaption>An industrial-style cafe. Photo by Petr Sevcovic on Unsplash.</figcaption>
+      </figure>
+
+      <p>“I don’t have trouble in one-on-one conversation, but as soon as more people come in, forget about hearing. It becomes terrible.”</p>
+
+      <p>This is the kind of story I hear a lot from my patients, and I’m pretty sure I’m not the only one. Patients notice this kind of difficulty in public places like restaurants, bars, and cafes. When I was working in Hollywood, I ran into the soundscape literature, where it showed that the noise level in major cities in the US has increased over time. And I’d noticed something in my own life as well: more and more public spaces were becoming louder. And all of those places have common changes: more and more hard surfaces. Bare concrete, glass, hard surfaces, fewer soft materials in the room. I began thinking, I shouldn’t be the only one observing this trend, and if the increase in the use of hard surface materials in restaurants is real, it will affect the overall noise level. And this will definitely affect what patients experience in those public spaces. So I went and looked.</p>
+
+      <h3>Why I linked harder surfaces = louder environment</h3>
+
+      <p>First, I need to discuss why I linked those two phenomena: harder surfaces = louder environments. Hard surfaces, as you might expect, reflect sound well, so they reflect far more than they absorb. The more reflection there is, the longer sound lingers in the room, and new sounds keep piling up on top of it. So in a place with a lot of reflection, the overall sound level naturally goes up.</p>
+
+      <p>That raised sound level makes it hard to hear the person you’re talking to, and in response, you raise your voice. When the background gets louder, you speak up — and that voice becomes part of the background again. That loop is called the Lombard effect. This Lombard effect kicks in once the background passes 50 dB(A): people are thought to raise their voice by 0.3–0.6 dB for every 1 dB of background noise. And 50 dB(A) is about the sound of average rainfall. To put it more intuitively, it’s quieter than a dishwasher. When you run the dishwasher in the kitchen and try to talk over it, you raise your voice a little to be heard above it — that is exactly the effect.</p>
+
+      <figure>
+        <img src="body-A-hard-vs-soft.png" alt="Diagram of a hard room where sound reflects and piles up, versus a soft room where sound is absorbed">
+        <figcaption>In a hard room, sound reflects and piles up; in a soft room, it is absorbed.</figcaption>
+      </figure>
+
+      <p>There are other concepts that need to be covered, such as RT60 and the point where people feel their speech is disturbed, but I’ll save them for the next post.</p>
+
+      <h3>So was my doubt real?</h3>
+
+      <p>Yes, it was real. It was not just my impression. The minimalist trend spread throughout restaurants and cafes. Starting in the 1990s, the trend shifted from a cozy feel to a modern one. Carpets, upholstery, and drapes disappeared, and in came high ceilings, bare floors, concrete, tile, metal, plaster, and glass. The dining room merged with the open kitchen and the bar, and the music got louder (Berdik 2020; Bottalico et al. 2022).</p>
+
+      <p>As Bottalico and colleagues note in the introduction to their 2022 paper, restaurants are designed to look modern — which often means there is little in the room to absorb sound. A field study of twelve restaurants in Berlin found the same pattern: visual design decisions became acoustic liabilities. Large street-facing windows raised reverberation, and so did hard floors and tabletops (Steffens et al. 2021).</p>
+
+      <p>Washington Post critic Tom Sietsema has been naming the culprits for years. In a 2019 interview, he pointed to marble counters, brick walls, bare walls, and bare tables as sound-reflecting surfaces — along with ceiling TVs, open kitchens, and rooms packed full of tables. He even prints a decibel reading next to the star rating in his reviews. San Diego architect Matthew Ellis has described the same discovery from the inside: a place opens, and the people who built it find out how loud it is — and then have to work extra hard to offset the acoustics.</p>
+
+      <p>So yes, my doubt was real — the room got harder.</p>
+
+      <h3>Numbers reflecting the trend</h3>
+
+      <p>So would this trend show up in the numbers? It turns out it does. In 1993, the peak reading in a survey of about a dozen restaurants was 68 dB. In 2018, the average across New York City restaurants was 77 dBA, with a quarter of them above 81 dBA. A peak should be higher than an average, so the 1993 average must have been 68 dB or lower — and the gap between the two averages is at least 9 dB. 9 decibels is nearly twice as loud to the ear, and about 8 times the sound energy.</p>
+
+      <p>The 1993 figure does not have weighting information, so the numbers cannot be compared one to one directly — but the lower-bound logic holds either way (Berdik, <em>Popular Science</em> 2020; Berdik, <em>Boston Globe</em> 2025).</p>
+
+      <figure>
+        <img src="body-B-numbers.png" alt="Bar chart: 1993 restaurant noise peak 68 dB versus 2018 average 77 dBA — a gap of at least 9 dB">
+      </figure>
+
+      <p>In the San Francisco Bay Area, 27 restaurants measured 59–80 dBA, averaging 71 dBA, with a maximum of 87 dBA (Lebo et al. 1994). In Orlando, only 23% of 30 restaurants measured 60 dBA or below — the level at which a normal voice can still carry a conversation (Rusnock &amp; Bush 2012). Considering the changes in New York between 1993 and 2018, these places may have been quieter in the past too — and louder now.</p>
+
+      <p><em>Note: the New York figures come from SoundPrint, a crowdsourced app — approximate, and its users are people who already notice noise. And most of this data is from restaurants, not cafes.</em></p>
+
+      <h3>What the numbers feel like</h3>
+
+      <p>These numbers are actually reflected in experience. In Zagat’s 2018 survey, noise was the top complaint — 24%, ahead of service at 23%. In a CDC survey of 4,085 adults in 2021, 68% said noisy meals annoyed them, and 65% said they would avoid a noisy restaurant. In a 2016 survey of 1,461 diners, 91% said they would not return to a place that was too loud.</p>
+
+      <p>And the rooms have not changed. A 2025 study still finds the same design: open spaces with hard surfaces and no carpets, curtains, or tablecloths to absorb the sound (Nowicka 2025).</p>
+
+      <h3>Back to the patient</h3>
+
+      <p>The physics, the trend, the numbers, and the diners all point the same way. Since the 1990s, restaurants and cafes have traded softer materials for harder surfaces, and harder rooms are louder rooms. The measurements have followed — and so have the complaints.</p>
+
+      <p>That brings it back to the patient at the start: fine one-on-one, lost as soon as more people join. People who experience this are not alone, and it is possible the environment itself is contributing to their difficulty. When a place feels too loud, or when someone at the table seems not to hear well, it is worth looking around. The room itself may be part of the problem. And for clinicians, these complaints are worth listening to closely — along with a careful look at where patients spend their social lives.</p>
+
+      <figure style="max-width: 320px; margin: 0 auto 1.5rem;">
+        <img src="thumb-T1-conversation.jpg" alt="Two women in animated conversation at a cafe table">
+        <figcaption>Photo by Tima Miroshnichenko on Pexels.</figcaption>
+      </figure>
+
+      <p>Hope this helps! Thanks for reading!</p>
+    </div>
+
+    <div class="post-sources">
+      <h3>Sources</h3>
+      <p>Ren et al. 2024, <em>Scientific Reports</em> — noise rising in 31 major Chinese cities, 2012–2021.</p>
+      <p>Bottalico et al. 2022, <em>Scientific Reports</em> — Lombard effect; restaurant design and sound absorption.</p>
+      <p>CDC-based noise-level chart (UW Medicine Health Library) — rainfall and dishwasher comparisons.</p>
+      <p>Berdik, <em>Popular Science</em> 2020; Berdik, <em>Boston Globe</em> 2025 — the 1990s design trend; 1993 and 2018 New York restaurant figures.</p>
+      <p>Steffens et al. 2021 — field study of 12 restaurants in Berlin.</p>
+      <p>Sietsema, WBUR <em>Here &amp; Now</em>, 2019 — interview on restaurant noise.</p>
+      <p>Ellis, <em>San Diego Magazine</em>, 2016 — “The Noisy Restaurant Epidemic.”</p>
+      <p>SoundPrint — crowdsourced New York restaurant measurements.</p>
+      <p>Lebo et al. 1994, <em>Western Journal of Medicine</em> — San Francisco Bay Area restaurants.</p>
+      <p>Rusnock &amp; Bush 2012, <em>Journal of Occupational and Environmental Hygiene</em> — Orlando restaurants.</p>
+      <p>Zagat 2018; CDC SummerStyles 2021; Speak Easy 2016 — diner surveys on restaurant noise.</p>
+      <p>Nowicka 2025, <em>Applied Sciences</em> — modern restaurant design and sound reflection.</p>
+    </div>
+
+    <footer class="post-footer">
+      <a href="../../htmls/blog.html" class="back-link">← Back to Blog List</a>
+      <a href="20261201_your_tinnitus_has_a_score_the_thi_and_the_2026_guideline.html" class="next-link">Next Article →</a>
+    </footer>
+  </article>
+
+  <div id="site-footer-placeholder"></div>
+  <div id="footer-placeholder"></div>
+
+  <script>
+      /* 💡 StructureAssest 폴더를 찾기 위해 루트 방향으로 3번 나갑니다. */
+      window.componentPath = "../../../StructureAssest/"; 
+  </script>
+  <script src="../../../StructureAssest/includes.js"></script>
+
+</body>
+</html>
